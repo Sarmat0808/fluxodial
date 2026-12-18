@@ -48,6 +48,7 @@ details{background:rgba(255,255,255,.05);border:1px solid var(--line);border-rad
 summary{cursor:pointer;font-weight:700}
 details li{margin:8px 0;color:var(--dim)}
 .thanks{text-align:center;color:var(--dim);margin-top:26px}
+.fb{text-align:center;margin:10px 0 0;font-size:15px}.fb a{color:var(--blue)}
 .ok{color:var(--ok)}
 [data-l]{display:none}
 html[lang=ru] [data-l=ru],html[lang=uk] [data-l=uk],html[lang=en] [data-l=en]{display:block}
@@ -184,6 +185,7 @@ html.in-app .iab{display:block}
  </details>
 
  <p class="thanks"><span data-l="ru">Спасибо, что помогаете! — Сергей, FluxoDial</span><span data-l="uk">Дякую, що допомагаєте! — Сергій, FluxoDial</span><span data-l="en">Thank you for helping! — Sergei, FluxoDial</span></p>
+ <p class="fb"><a href="https://www.facebook.com/fluxodial" target="_blank" rel="noopener"><span data-l="ru">Новости и обновления: подписывайтесь на FluxoDial в Facebook</span><span data-l="uk">Новини та оновлення: стежте за FluxoDial у Facebook</span><span data-l="en">News and updates: follow FluxoDial on Facebook</span></a></p>
 </div>
 <script>
 function setL(l){document.documentElement.lang=l;['ru','uk','en'].forEach(function(x){document.getElementById('b-'+x).className=x==l?'on':''});
