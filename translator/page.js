@@ -39,6 +39,7 @@ var T={ru:{again:'Послушать ещё раз',to:'Язык собесед�
 uk:{again:'Послухати ще раз',to:'Мова співрозмовника',turn:'Повернути до співрозмовника',pause:'Зупинити або продовжити запис',
  title:'Перекласти офлайн: перекладач без кордонів і без інтернету',name:'Перекласти офлайн',
  h1:'Тепер офлайн по-справжньому: мікрофон, переклад і голос працюють без інтернету.',cta:'Стати тестувальником',ctaSub:'Три кроки, дві хвилини. Потрібен телефон Android.',
+ flT:'Подивіться, як це працює',flP:'Ролик англійською, менш ніж дві хвилини, зі звуком. Голоси в ньому озвучені ШІ.',flB:'Дивитися ролик',
  scT:'Ось як він допомагає',scP:'Це справжні записи застосунку. Натисніть на телефон, щоб зупинити або продовжити.',
  s1:'Запитайте',s1p:'Скажіть або напишіть фразу. Переклад прозвучить уголос і стане великими літерами на весь екран.',
  s2:'Почуйте відповідь',s2p:'Співрозмовник говорить своєю мовою, а ви чуєте переклад: уголос або в навушнику.',
@@ -63,6 +64,7 @@ uk:{again:'Послухати ще раз',to:'Мова співрозмовни
 en:{again:'Listen again',to:'The other person’s language',turn:'Turn towards the other person',pause:'Stop or resume the recording',
  title:'Translate offline: talk without borders and without internet',name:'Translate offline',
  h1:'Now truly offline: the microphone, the translation and the voice all work without internet.',cta:'Become a tester',ctaSub:'Three steps, two minutes. You need an Android phone.',
+ flT:'See how it works',flP:'A film of under two minutes, with sound. The voices in it are AI-generated.',flB:'Watch the film',
  scT:'Here is how it helps',scP:'These are real recordings of the app. Tap a phone to stop or resume it.',
  s1:'Ask',s1p:'Say or type a phrase. The translation is spoken aloud and shown in large letters across the screen.',
  s2:'Hear the answer',s2p:'The other person speaks their language and you hear the translation, aloud or in your earbud.',
@@ -135,7 +137,7 @@ function setL(l){
  CHIP[l].forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){say(n===i+1?0:i+1)};$('chips').appendChild(b)});
  $('faq').innerHTML=FAQ[l].map(function(q){return'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('');
  if(inApp)$('cta').textContent=T[l].inB;
- clips();say(n,true);
+ clips();film();say(n,true);
  if(run)stopDemo();$('heard').textContent=DEMO[l][2];$('heard').lang=DEMO[l][0];$('told').textContent=DEMO[l][4];net(true);
 }
 
@@ -155,13 +157,27 @@ function speak(f,li,next){
  au.onended=function(){flat();next()};au.src='golos-'+f+'.m4a';bars(li,au);
  var p=au.play();if(p)p.catch(function(){flat();if(run)setTimeout(next,1200)});
 }
-$('net').onclick=function(){if(this.getAttribute('aria-checked')==='false'){stopDemo();net(true)}else demo()};
-$('hint').onclick=demo;
+$('net').onclick=function(){$('film').pause();if(this.getAttribute('aria-checked')==='false'){stopDemo();net(true)}else demo()};
+$('hint').onclick=function(){$('film').pause();demo()};
 function demo(){
  stopDemo();net(false);var d=DEMO[L],id=run=Date.now();au=au||new Audio();$('proof').classList.add('run');
  function step(f){return function(){if(run===id)f()}}
  mark(1);speak(d[1],$('c1'),step(function(){mark(2);setTimeout(step(function(){mark(3);speak(d[3],$('c3'),step(function(){stopDemo();$('hint').textContent=T[L].again}))}),900)}));
 }
+
+// Ролик: широкий или вертикальный по ширине окна, грузится только по нажатию
+var wide=matchMedia('(min-width:700px)');
+function film(){
+ var f='film-'+(L==='ru'?'ru':'en')+(wide.matches?'-w':'-v'),v=$('film');if(v.dataset.f===f)return;
+ v.dataset.f=f;v.pause();v.controls=false;$('cinema').classList.remove('on');v.poster=f+'.jpg';v.src=f+'.mp4';v.setAttribute('aria-label',T[L].flT);
+}
+$('filmB').onclick=function(){
+ var v=$('film');stopDemo();$('cinema').classList.add('on');v.controls=true;v.focus();
+ var p=v.play();if(p)p.catch(function(){});
+};
+$('film').onplay=function(){if(run)stopDemo()};
+$('film').onended=function(){if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();this.controls=false;$('cinema').classList.remove('on');this.load()};
+if(wide.addEventListener)wide.addEventListener('change',function(){if(!$('cinema').classList.contains('on'))film()});
 
 // Записи экрана: играет одна; доиграла и включает следующую из тех, что видны
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,stopped=false,cur=null,seen=[];
