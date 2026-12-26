@@ -1,35 +1,173 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FluxoDial — бета-тест приложений</title>
-<meta name="description" content="Приложения FluxoDial для Android и Wear OS: как стать тестировщиком.">
+<title>FluxoDial: try our apps early</title>
+<meta name="description" content="Android and Wear OS apps by FluxoDial, open for early testing. Приложения FluxoDial для Android и часов: попробуйте раньше всех.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="icons/link.webp">
 <style>
-:root{--bg:#0B1220;--card:#131C2E;--line:rgba(255,255,255,.14);--text:#EEF2F7;--dim:#A9C1E8;--blue:#5BC0FF;--amber:#FFB547}
+@font-face{font-family:Golos;src:url(golos.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ink:#0B1220;--amber:#FFB547;--blue:#5BC0FF;--paper:#F3F7FC;--soft:#465772;--mist:#B9C7DD;--rule:#C9D6E6;--pad:clamp(18px,5vw,64px)}
 *{box-sizing:border-box}
-html,body{overflow-x:hidden}
-body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
- background:radial-gradient(900px 600px at 85% -10%,#23336B 0%,#131C3A 42%,var(--bg) 78%) fixed;min-height:100vh}
-.wrap{max-width:640px;margin:0 auto;padding:28px 16px 48px}
-h1{font-size:30px;margin:0 0 4px}
-.sub{color:var(--dim);margin:0 0 22px}
-a.app{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0}
-a.app b{display:block;font-size:21px}
-a.app span{color:var(--dim)}
-a.app i{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;color:#0B1220;background:var(--blue);border-radius:14px;padding:8px 14px}
-.thanks{text-align:center;color:var(--dim);margin-top:26px;font-size:15px}
-.fb{text-align:center;margin:10px 0 0;font-size:15px}.fb a{color:var(--blue)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Golos,system-ui,sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.top{background:var(--ink);color:#fff;padding:14px var(--pad) 44px}
+.bar{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:1.125rem}
+.lang button{min-width:44px;min-height:44px;background:none;border:0;color:var(--mist);font:600 1rem Golos,system-ui,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{color:#fff;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:6px}
+.hero{display:grid;gap:28px;max-width:1080px;margin:18px auto 0;align-items:center}
+h1{font-weight:800;font-size:clamp(2rem,6.4vw,3.6rem);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+.lead{margin-top:14px;color:var(--mist);max-width:34em}
+
+.dial{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto;border-radius:50%;border:2px solid #2B3A57}
+.tick{position:absolute;left:50%;top:50%;width:4px;height:7%;margin:-3.5% 0 0 -2px;border-radius:2px;background:#3C4E70}
+.dial button{position:absolute;width:17%;aspect-ratio:1;padding:0;border:0;background:none;transform:translate(-50%,-50%);cursor:pointer;border-radius:24%}
+.dial button.round{border-radius:50%}
+.dial img{display:block;width:100%;height:100%;border-radius:inherit}
+.dial button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--amber)}
+.hand{position:absolute;left:50%;top:50%;width:5px;height:6%;margin-left:-2.5px;border-radius:3px;background:var(--amber);transform-origin:50% 0;transition:rotate .45s cubic-bezier(.3,1.3,.5,1)}
+.mid{position:absolute;inset:25% 21%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.mid b{font-size:clamp(1.1rem,5vw,1.5rem);line-height:1.1}
+.mid span{font-size:.9rem;line-height:1.3;color:var(--mist)}
+.mid a{font-weight:600;font-size:.95rem;color:var(--amber);padding:6px;text-underline-offset:4px}
+
+.warn{display:none;background:var(--amber);padding:18px var(--pad)}
+.in-app .warn{display:block}
+.warn a{display:inline-block;margin-top:8px;font-weight:700}
+
+main{max-width:calc(1080px + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+section{padding:52px 0 0}
+h2{font-weight:800;font-size:clamp(1.6rem,4.4vw,2.4rem);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+section>p{margin-top:12px;color:var(--soft);max-width:38em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;border-radius:26px;background:var(--ink);color:#fff;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}
+.btn.two{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.join{margin-top:20px}
+h3.part{margin:36px 0 4px;font-size:1.125rem;font-weight:700}
+.note{color:var(--soft);font-size:.95rem;max-width:40em}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.app img{width:64px;height:64px;border-radius:16px;grid-row:span 2}
+.app img.round{border-radius:50%}
+.app h4{margin:0;font-size:1.25rem;font-weight:700;line-height:1.2}
+.app p{color:var(--soft);max-width:36em}
+.app .do{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.app .do .btn{flex:1 1 auto;padding:8px 12px;font-size:1rem;white-space:nowrap}
+.app small{grid-column:1/-1;margin-top:6px;font-size:.95rem;color:var(--soft)}
+.app:target h4{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:4px;text-underline-offset:5px}
+.help{margin-top:18px;display:grid;gap:14px;list-style:none;max-width:40em}
+.help b{display:block}
+footer{margin-top:56px;background:var(--ink);color:var(--mist);padding:32px var(--pad) 44px;text-align:center}
+footer a{color:#fff}
+@media(min-width:820px){
+ .hero{grid-template-columns:1fr 440px;gap:56px}
+ .app{grid-template-columns:72px minmax(0,1fr) auto;align-items:center}
+ .app img{width:72px;height:72px}
+ .app .do{grid-column:3;grid-row:1/3;margin:0;flex-wrap:nowrap}
+ .app .do .btn{flex:none;padding:8px 22px}
+ .app small{grid-column:2/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hand{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
- <h1>FluxoDial</h1>
- <p class="sub">Приложения для Android и Wear OS · Apps for Android and Wear OS</p>
- <a class="app" href="translator/"><b>🗣 Переводчик · Translator</b><span>Живой перевод разговора — вслух, на экране или в наушнике. A translator for real conversations.</span><br><i>Стать тестировщиком · Become a tester</i></a>
- <a class="app" href="https://sarmat0808.github.io/FluxoNav-maps/test/"><b>🧭 FluxoNav</b><span>Навигатор без интернета для телефона и часов. An offline navigator for your phone and watch.</span><br><i>Стать тестировщиком · Become a tester</i></a>
- <p class="thanks">Спасибо, что помогаете! · Thank you for helping!</p>
- <p class="fb"><a href="https://www.facebook.com/fluxodial" target="_blank" rel="noopener">Новости и обновления · News and updates: FluxoDial в Facebook · on Facebook</a></p>
-</div>
+<header class="top">
+ <div class="bar"><span>FluxoDial</span><div class="lang"><button data-l="ru">RU</button><button data-l="en">EN</button></div></div>
+ <div class="hero">
+  <div><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p></div>
+  <div class="dial" id="dial"></div>
+ </div>
+</header>
+<div class="warn"><span data-t="warn"></span><br><a id="chrome" data-t="chrome"></a></div>
+<main>
+ <section><h2 data-t="s1"></h2><p data-t="s1p"></p><a class="btn join" href="https://groups.google.com/g/fluxodial-tefluxodial-testerssters" data-t="join"></a></section>
+ <section><h2 data-t="s2"></h2><p data-t="s2p"></p><div id="list"></div></section>
+ <section><h2 data-t="s3"></h2><p data-t="s3p"></p></section>
+ <section><h2 data-t="h"></h2><ul class="help"><li data-t="h1a"></li><li data-t="h2a"></li><li data-t="h3a"></li></ul></section>
+</main>
+<footer><p data-t="bye"></p><p><a href="https://www.facebook.com/fluxodial" data-t="fb"></a></p></footer>
+<script>
+/* Чтобы добавить приложение: новая строка в APPS и значок 192x192 в icons/.
+   state: 'test' закрытый тест, 'public' вышло для всех (без группы, встаёт наверх), 'off' не показывать. */
+var W='com.fluxodial.watchface.';
+var APPS=[
+ {id:'link',pkg:'com.fluxodial.link',state:'test',ru:['Связь','Файлы и общий буфер обмена между телефоном, планшетом и компьютером. Без облака.'],en:['FluxoLink','Files and one shared clipboard between your phone, tablet and PC. No cloud.'],
+  nru:'Нужно второе устройство: компьютер с Windows, планшет или ещё один телефон. <a href="https://apps.microsoft.com/detail/9MZ4NSR8165B">Связь для Windows</a>',nen:'You need a second device: a Windows PC, a tablet or another phone. <a href="https://apps.microsoft.com/detail/9MZ4NSR8165B">FluxoLink for Windows</a>'},
+ {id:'vivatalk',pkg:'com.fluxodial.vivatalk',state:'test',ru:['VivaTalk','Учит говорить и писать самому: финский, английский, немецкий, французский, испанский, болгарский.'],en:['VivaTalk','Start speaking and writing on your own: Finnish, German, Spanish, French and Bulgarian.']},
+ {id:'pulsetrainer',pkg:'fi.sarmat.pulsetrainer',state:'test',ru:['PulseTrainer','Тренер на часах: подсказывает по пульсу, когда начинать следующий подход, и даёт совет на день.'],en:['PulseTrainer','A coach on your watch: your heart rate tells you when to start the next set, plus advice for the day.'],
+  nru:'Нужны часы на Wear OS (например Galaxy Watch4 и новее). С нагрудным ремнём Bluetooth пульс точнее, но можно и без него.',nen:'You need a Wear OS watch (for example Galaxy Watch4 or newer). A Bluetooth chest strap is more accurate, but optional.'},
+ {id:'translator',pkg:'com.fluxodial.translator',state:'test',ru:['Переводчик','Переводит разговор вслух, а ещё текст на фото и на экране. Работает без интернета.'],en:['Translator','Translates conversations out loud, plus text in photos and on your screen. Works offline.']},
+ {id:'nav',pkg:'fi.sarmat.trailnav',state:'test',ru:['FluxoNav','Карты и маршруты без интернета, на телефоне и на часах.'],en:['FluxoNav','Offline maps and routes, on your phone and on your watch.']},
+ {id:'elements',pkg:W+'elements.lite',state:'test',face:1,ru:['Elements','Цифры из погоды: иней в мороз, капли в дождь, золото на солнце.'],en:['Elements','Digits made of the weather: frost, raindrops, gold in the sun.']},
+ {id:'smart',pkg:W+'smart.lite',state:'test',face:1,ru:['Smart','Одна карточка с тем, что важно сейчас: скоро дождь или садится заряд.'],en:['Smart','One card with what matters now: rain soon or a low battery.']},
+ {id:'countdown',pkg:W+'countdown.lite',state:'test',face:1,ru:['Countdown','Сколько осталось до Нового года, выходных или конца рабочего дня.'],en:['Countdown','Time left to New Year, the weekend or the end of your workday.']},
+ {id:'pulse',pkg:W+'pulse.lite',state:'test',face:1,ru:['Pulse','Пульс и его зона цветом, прямо под временем.'],en:['Pulse','Your heart rate and its zone in colour, right under the time.']},
+ {id:'big',pkg:W+'big.lite',state:'test',face:1,ru:['Big','Огромное время, вокруг него шаги, заряд и погода.'],en:['Big','Huge time with steps, battery and weather around it.']},
+ {id:'capsule',pkg:W+'capsule.lite',state:'test',face:1,ru:['Capsule','Крупное время и ваш день в цветных капсулах.'],en:['Capsule','Big time and your day in colourful capsules.']}
+];
+var T={
+ru:{title:'FluxoDial: попробуйте наши приложения раньше всех',h1:'Попробуйте наши приложения раньше всех',lead:'Они ещё на закрытом тесте в Google Play. Выберите одно, два или три, которые вам правда пригодятся. Нужен телефон Android.',
+ more:'К приложению',warn:'Вы открыли страницу внутри Facebook или мессенджера. Там нет входа в ваш Google-аккаунт, и кнопки не сработают.',chrome:'Открыть в Chrome',
+ s1:'1. Вступите в группу',s1p:'Один раз, сразу для всех приложений. Нажмите «Присоединиться к группе» с тем же Google-аккаунтом, что и в Play Маркете на телефоне.',join:'Вступить в группу',
+ s2:'2. Выберите от одного до трёх',s2p:'Сначала нажмите «Стать тестировщиком», потом «Установить».',opt:'Стать тестировщиком',inst:'Установить',
+ pub:'Уже вышли для всех',phone:'Для телефона',watch:'Циферблаты для часов',watchn:'Нужны часы на Wear OS, например Galaxy Watch или Pixel Watch.',
+ s3:'3. Оставьте на 14 дней',s3p:'Google засчитывает только тех, кто остаётся в тесте две недели подряд. Открывайте приложение, когда оно вам нужно, и пишите нам, что неудобно или не работает.',
+ h:'Если не получается',h1a:'<b>«Приложение недоступно» или нет кнопки</b>Подождите 10–15 минут после вступления в группу и откройте ссылку снова.',h2a:'<b>Всё равно недоступно</b>Проверьте, что в группе и в Play Маркете один и тот же Google-аккаунт.',h3a:'<b>Что-то другое</b>Напишите на <a href="mailto:fluxodial@gmail.com">fluxodial@gmail.com</a>, хватит одной строки.',
+ bye:'Спасибо, что помогаете! Сергей, FluxoDial',fb:'Новости в Facebook'},
+en:{title:'FluxoDial: try our apps early',h1:'Try our apps before everyone else',lead:'They are still in closed testing on Google Play. Pick one, two or three that you would really use. You need an Android phone.',
+ more:'Go to app',warn:'You opened this page inside Facebook or a messenger. You are not signed in to Google there, so the buttons will not work.',chrome:'Open in Chrome',
+ s1:'1. Join the group',s1p:'Once, for all the apps. Tap “Join group” with the same Google account you use in the Play Store on your phone.',join:'Join the group',
+ s2:'2. Pick one to three apps',s2p:'Tap “Become a tester” first, then “Install”.',opt:'Become a tester',inst:'Install',
+ pub:'Out now for everyone',phone:'For your phone',watch:'Watch faces',watchn:'You need a Wear OS watch, such as a Galaxy Watch or Pixel Watch.',
+ s3:'3. Keep it for 14 days',s3p:'Google only counts people who stay in the test for two weeks in a row. Open the app whenever you need it, and tell us what is awkward or broken.',
+ h:'If something does not work',h1a:'<b>“App not available” or no button</b>Wait 10–15 minutes after joining the group, then open the link again.',h2a:'<b>Still not available</b>Check that the group and the Play Store use the same Google account.',h3a:'<b>Something else</b>Write to <a href="mailto:fluxodial@gmail.com">fluxodial@gmail.com</a>, one line is enough.',
+ bye:'Thank you for helping! Sergei, FluxoDial',fb:'News on Facebook'}
+};
+var $=function(i){return document.getElementById(i)},root=document.documentElement,lang,cur=0;
+var live=APPS.filter(function(a){return a.state!='off'});
+function row(a){
+ var t=T[lang],r=a.face?' class="round"':'',n=a['n'+lang];
+ return '<div class="app" id="'+a.id+'"><img'+r+' src="icons/'+a.id+'.webp" alt="" width="64" height="64"><h4>'+a[lang][0]+'</h4><p>'+a[lang][1]+'</p><div class="do">'+
+  (a.state=='test'?'<a class="btn" href="https://play.google.com/apps/testing/'+a.pkg+'">'+t.opt+'</a>':'')+
+  '<a class="btn'+(a.state=='test'?' two':'')+'" href="https://play.google.com/store/apps/details?id='+a.pkg+'">'+t.inst+'</a></div>'+(n?'<small>'+n+'</small>':'')+'</div>';
+}
+function part(h,f,note){var l=live.filter(f);return l.length?'<h3 class="part">'+h+'</h3>'+(note?'<p class="note">'+note+'</p>':'')+l.map(row).join(''):''}
+function pick(i){
+ cur=i;var a=live[i],b=$('dial').querySelectorAll('button');
+ for(var k=0;k<b.length;k++)b[k].setAttribute('aria-pressed',k==i);
+ $('hand').style.rotate=(i*30+180)+'deg';
+ $('mid').innerHTML='<b>'+a[lang][0]+'</b><span>'+a[lang][1]+'</span><a href="#'+a.id+'">'+T[lang].more+'</a>';
+}
+function dial(){
+ var h='';
+ for(var i=0;i<12;i++){
+  var g=i*Math.PI/6,x=50+40*Math.sin(g),y=50-40*Math.cos(g),a=live[i];
+  h+=a?'<button'+(a.face?' class="round"':'')+' data-i="'+i+'" aria-label="'+a[lang][0]+'" style="left:'+x+'%;top:'+y+'%"><img src="icons/'+a.id+'.webp" alt=""></button>'
+      :'<i class="tick" style="left:'+x+'%;top:'+y+'%;rotate:'+i*30+'deg"></i>';
+ }
+ $('dial').innerHTML='<i class="hand" id="hand" style="transform:translateY(420%)"></i>'+h+'<div class="mid" id="mid" aria-live="polite"></div>';
+}
+function show(l){
+ lang=l;root.lang=l;document.title=T[l].title;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=T[l][e.dataset.t]});
+ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l==l)});
+ var t=T[l];
+ $('list').innerHTML=part(t.pub,function(a){return a.state=='public'})+part(t.phone,function(a){return a.state=='test'&&!a.face})+part(t.watch,function(a){return a.state=='test'&&a.face},t.watchn);
+ dial();pick(cur);
+}
+$('dial').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+document.querySelector('.lang').addEventListener('click',function(e){if(e.target.dataset.l)show(e.target.dataset.l)});
+var ua=navigator.userAgent;
+if(/Android/i.test(ua)&&/FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|; wv\)/i.test(ua)){
+ root.classList.add('in-app');
+ $('chrome').href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end';
+}
+var q=(location.search.match(/lang=(ru|en)/)||[])[1];
+show(q||(/^(ru|uk|be|kk)/i.test(navigator.language||'')?'ru':'en'));
+</script>
 </body>
 </html>
